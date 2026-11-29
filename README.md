@@ -8,8 +8,8 @@
 
 [![Detector: YOLO26s + CrowdHuman](docs/badges/detector.svg)](scripts/train_crowdhuman.py)
 [![Re-ID: OSNet-x0.5 + ByteTrack](docs/badges/reid.svg)](src/reid/)
-[![An toàn: Identity Guard fail-closed](docs/badges/guard.svg)](src/following/guarded_lock.py)
-[![Thiết bị: Jetson Nano, TensorRT FP16](docs/badges/nano.svg)](onboard/)
+[![Safety: Identity Guard, fail-closed](docs/badges/guard.svg)](src/following/guarded_lock.py)
+[![Platform: Jetson Nano, TensorRT FP16](docs/badges/nano.svg)](onboard/)
 
 [Chạy trên Nano](docs/ONBOARD.md) · [Hướng dẫn báo cáo](docs/HUONG_DAN_BAO_CAO.md) · [Kết quả](#benchmark) · [Ví dụ](#example) · [Chạy lại](#setup)
 
