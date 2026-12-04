@@ -11,7 +11,7 @@
 [![Safety: Identity Guard, fail-closed](docs/badges/guard.svg)](src/following/guarded_lock.py)
 [![Platform: Jetson Nano, TensorRT FP16](docs/badges/nano.svg)](onboard/)
 
-[Chạy trên Nano](docs/ONBOARD.md) · [Hướng dẫn báo cáo](docs/HUONG_DAN_BAO_CAO.md) · [Kết quả](#benchmark) · [Ví dụ](#example) · [Chạy lại](#setup)
+[Chạy trên Nano](docs/ONBOARD.md) · [Kết quả](#benchmark) · [Ví dụ](#example) · [Chạy lại](#setup)
 
 </div>
 
@@ -66,7 +66,7 @@ Fine-tune 20 epoch ở ảnh 640 trên RTX 3050 Laptop 4 GB mất 3,95 giờ. Tr
 | YOLO26s + CrowdHuman | Trộn cố định | 65,5% | **52,7%** | 256 | **14,3%** |
 | YOLO26s + CrowdHuman | Trộn thích nghi | **65,7%** | **52,7%** | 255 | **14,3%** |
 
-Fine-tune trên CrowdHuman tăng **IDF1 thêm 8,4 điểm** và **MOTA thêm 13,1 điểm** (trộn thích nghi), vì detector thấy được nhiều người bị che hơn. Trộn ngoại hình với chuyển động giảm khóa nhầm khoảng một nửa so với chỉ dùng một nguồn, ở cả hai detector. IDSW tăng khi detector tốt hơn vì có thêm người được theo dõi. [Kết quả từng chuỗi và cách tái lập](docs/HUONG_DAN_BAO_CAO.md#41-benchmark-mot17)
+Fine-tune trên CrowdHuman tăng **IDF1 thêm 8,4 điểm** và **MOTA thêm 13,1 điểm** (trộn thích nghi), vì detector thấy được nhiều người bị che hơn. Trộn ngoại hình với chuyển động giảm khóa nhầm khoảng một nửa so với chỉ dùng một nguồn, ở cả hai detector. IDSW tăng khi detector tốt hơn vì có thêm người được theo dõi.
 
 ![Cùng một frame MOT17-04. Khung xanh là người detector thấy, khung đỏ là người bị bỏ sót. Model gốc thấy 24/50 người, model fine-tune thấy 41/50.](docs/figures/detector-compare.jpg)
 
@@ -83,7 +83,7 @@ Mỗi người trong ground truth lần lượt được chọn như khi bấm c
 | YOLO26s + CrowdHuman | Chỉ theo ID ByteTrack | 17,3% | **54,7%** | 15,3% | **66,6%** |
 | YOLO26s + CrowdHuman | Guard như trên xe | **7,8%** | 30,5% | 12,9% | 19,7% |
 
-Với detector fine-tune, Guard giảm bám nhầm từ 17,3% xuống **7,8%** trên 252 người. Nhóm người cao từ 1/3 khung trở lên gần với tầm nhìn của robot nhất, nhưng chỉ có khoảng 50 người, và ở nhóm này detector fine-tune lại kém detector gốc. Vì vậy robot vẫn dùng YOLO26s gốc cho tới khi đo lại trên video từ camera xe. [Toàn bộ số đo, cả nửa đầu](docs/HUONG_DAN_BAO_CAO.md#41b-identity-guard-trên-mot17)
+Với detector fine-tune, Guard giảm bám nhầm từ 17,3% xuống **7,8%** trên 252 người. Nhóm người cao từ 1/3 khung trở lên gần với tầm nhìn của robot nhất, nhưng chỉ có khoảng 50 người, và ở nhóm này detector fine-tune lại kém detector gốc. Vì vậy robot vẫn dùng YOLO26s gốc cho tới khi đo lại trên video từ camera xe.
 
 <a id="example"></a>
 
@@ -117,7 +117,7 @@ python -m pytest -q
 
 # Fine-tune detector: dừng an toàn bằng --stop, chạy lại cùng lệnh để train tiếp
 python scripts/prepare_crowdhuman.py
-python scripts/train_crowdhuman.py
+python scripts/train_crowdhuman.py --data data/datasets/crowdhuman_640/crowdhuman.yaml --name yolo26s --epochs 20 --freeze 0 --optimizer auto --lr0 0.01
 
 # Bảng kết quả ở trên (nửa sau MOT17)
 python main.py --mode v5_1 --all-sequences --ablation all --detector-confidence 0.10 --image-size 1280 --half second --weights runs/crowdhuman/yolo26s/weights/best.pt
@@ -131,6 +131,5 @@ python scripts/make_readme_figures.py
 | Bám người với AI chạy ngay trên Nano | [Hướng dẫn on-board](docs/ONBOARD.md) |
 | Phát lại video thật qua toàn bộ pipeline | `python scripts/replay_log.py logs/pc_<giờ>` ([script](scripts/replay_log.py)) |
 | Mô phỏng vòng kín 8 kịch bản, không cần xe | `python scripts/sim_follow.py` ([script](scripts/sim_follow.py)) |
-| Số liệu đầy đủ và cách viết báo cáo | [Hướng dẫn báo cáo](docs/HUONG_DAN_BAO_CAO.md) |
 
 Ảnh minh họa lấy từ [MOT17](https://motchallenge.net/data/MOT17/) (Milan et al., 2016), giấy phép CC BY-NC-SA 3.0. [CrowdHuman](https://www.crowdhuman.org/) chỉ dùng cho nghiên cứu phi thương mại; repo không chứa ảnh của bộ này. Mã nguồn dùng [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), [ByteTrack](https://github.com/ifzhang/ByteTrack) (Zhang et al., ECCV 2022), [OSNet / torchreid](https://github.com/KaiyangZhou/deep-person-reid) (Zhou et al., ICCV 2019) và [NVIDIA JetBot](https://github.com/NVIDIA-AI-IOT/jetbot).
